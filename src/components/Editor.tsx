@@ -433,7 +433,7 @@ export const Editor: React.FC<EditorProps> = ({
       : 'font-gothic text-base sm:text-lg leading-8';
 
   return (
-    <div className="relative w-full max-w-4xl mx-auto my-6 px-4">
+    <div className="relative w-full max-w-xl xl:max-w-2xl 2xl:max-w-3xl mx-auto my-3 xl:my-5 px-4">
       {/* Possession Haunting Overlay Ribbon (Absolute: ZERO layout shift / nudge, No bounce) */}
       {possessingGhost && (
         <div
@@ -476,13 +476,14 @@ export const Editor: React.FC<EditorProps> = ({
       {/* The Physical Haunted Grimoire / Manuscript Surface */}
       <div className="relative rounded-3xl shadow-2xl shadow-purple-950/70 overflow-hidden border border-purple-800/40 bg-[#12071c]">
         {/* Notebook top binding bar (authentic stationery detailing + font selector) */}
-        <div className="h-9 bg-[#180924] border-b border-purple-900/60 px-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-purple-950 border border-purple-800/80" />
-            <div className="w-2 h-2 rounded-full bg-purple-950 border border-purple-800/80" />
-            <div className="w-2 h-2 rounded-full bg-purple-950 border border-purple-800/80" />
-            <span className="text-[10px] font-mono text-purple-400/80 uppercase tracking-widest ml-1 hidden sm:inline">
-              Completely Normal Notepad &bull; No. 404
+        <div className="h-9 bg-[#180924] border-b border-purple-900/60 px-3 sm:px-4 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <div className="w-2 h-2 rounded-full bg-purple-950 border border-purple-800/80 shrink-0" />
+            <div className="w-2 h-2 rounded-full bg-purple-950 border border-purple-800/80 shrink-0" />
+            <div className="w-2 h-2 rounded-full bg-purple-950 border border-purple-800/80 shrink-0" />
+            <span className="text-[10px] font-mono text-purple-400/80 uppercase tracking-wider ml-1 hidden sm:inline whitespace-nowrap">
+              Completely Normal Notepad
+              <span className="hidden 2xl:inline"> &bull; No. 404</span>
             </span>
           </div>
 
@@ -523,7 +524,7 @@ export const Editor: React.FC<EditorProps> = ({
             ))}
           </div>
 
-          <div className="text-[11px] font-mono text-purple-300/80">
+          <div className="text-[11px] font-mono text-purple-300/80 whitespace-nowrap shrink-0">
             {documentText.trim().split(/\s+/).filter(Boolean).length} words
           </div>
         </div>
@@ -542,7 +543,7 @@ export const Editor: React.FC<EditorProps> = ({
           onKeyUp={notifyCaretMove}
           onClick={notifyCaretMove}
           aria-label="Completely Normal Notepad Editor"
-          className={`paper-lined min-h-[560px] w-full p-8 pl-18 sm:pl-20 text-purple-100 focus:outline-none tracking-normal selection:bg-rose-900/60 selection:text-white cursor-text transition-all duration-300 ${fontClass}`}
+          className={`paper-lined min-h-[420px] xl:min-h-[470px] min-[1536px]:min-h-[540px] w-full p-6 sm:p-8 pl-16 sm:pl-20 text-purple-100 focus:outline-none tracking-normal selection:bg-rose-900/60 selection:text-white cursor-text transition-all duration-300 ${fontClass}`}
         />
 
         {/* Drop target ghost indicator indicator */}

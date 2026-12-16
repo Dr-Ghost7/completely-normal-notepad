@@ -47,7 +47,7 @@ export const HangingBroom: React.FC = () => {
     <aside
       ref={containerRef}
       aria-label="Witch's Besom Broom Hanging from Hook"
-      className="fixed left-[19.5rem] lg:left-[21rem] xl:left-[22.5rem] 2xl:left-[24.5rem] top-[24vh] xl:top-[26vh] z-10 pointer-events-auto select-none hidden lg:flex flex-col items-center opacity-70 hover:opacity-90 transition-opacity duration-500"
+      className="fixed left-[calc(50%-24.5rem)] 2xl:left-[calc(50%-28rem)] top-[17.5rem] 2xl:top-[19rem] z-[5] pointer-events-auto select-none hidden xl:flex flex-col items-center origin-top scale-[0.68] 2xl:scale-[0.85] opacity-70 hover:opacity-90 transition-opacity duration-500"
       style={{ width: '80px', height: '560px' }}
     >
       {/* Wall Hook (Subtle matte cast iron) */}

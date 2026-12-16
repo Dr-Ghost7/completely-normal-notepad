@@ -99,7 +99,7 @@ export const Hourglass: React.FC = () => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => triggerFlip('cw')}
-      className="fixed left-52 lg:left-60 xl:left-68 2xl:left-72 bottom-4 z-20 pointer-events-auto select-none hidden lg:flex flex-col items-center opacity-85 hover:opacity-100 transition-opacity duration-300 cursor-pointer"
+      className="fixed left-[11.5rem] 2xl:left-[14.5rem] bottom-4 z-20 pointer-events-auto select-none hidden xl:flex flex-col items-center origin-bottom-left scale-[0.78] 2xl:scale-90 opacity-85 hover:opacity-100 transition-opacity duration-300 cursor-pointer"
       style={{ width: '92px', height: '192px' }}
       title="Hourglass (Click to invert)"
     >

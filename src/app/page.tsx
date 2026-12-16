@@ -86,7 +86,7 @@ export default function Home() {
       <Header />
 
       {/* Main Notepad Editing Area */}
-      <main className="relative z-10 flex-1 flex flex-col justify-start py-4 sm:py-8">
+      <main className="relative z-10 flex-1 flex flex-col justify-start py-2 sm:py-5">
         <Editor
           dropTargetOffset={dropTargetOffset}
           setDropTargetOffset={setDropTargetOffset}
@@ -112,7 +112,7 @@ export default function Home() {
 
       {/* Minimal Footer */}
       <footer className="relative z-20 py-2.5 px-6 border-t border-purple-900/30 bg-[#0a0312]/90 backdrop-blur-md text-[11px] text-purple-400/60 font-serif">
-        <div className="max-w-4xl mx-auto flex items-center justify-between gap-4">
+        <div className="max-w-xl xl:max-w-2xl 2xl:max-w-3xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
             <span className="text-purple-400/70">

@@ -159,7 +159,7 @@ export const BookShelf: React.FC = () => {
     <aside
       ref={containerRef}
       aria-label="Wall Shelf with Books"
-      className="fixed left-4 sm:left-6 lg:left-10 top-20 z-20 pointer-events-auto select-none hidden lg:block opacity-75 hover:opacity-100 transition-opacity duration-500"
+      className="fixed left-2 lg:left-4 xl:left-6 2xl:left-10 top-20 z-20 pointer-events-auto select-none hidden lg:block origin-top-left lg:scale-[0.74] xl:scale-[0.86] 2xl:scale-100 opacity-75 hover:opacity-100 transition-opacity duration-500"
       style={{ width: '300px', height: '220px' }}
     >
       {/* Restack button */}

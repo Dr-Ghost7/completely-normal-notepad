@@ -84,7 +84,7 @@ export const CandleGroup: React.FC = () => {
           ? 'Matte Wrought-Iron Candelabra (Click to snuff • Ghosts can blow it out!)'
           : 'Extinguished Candelabra (Click to rekindle the flames)'
       }
-      className="fixed left-4 sm:left-6 bottom-4 z-30 pointer-events-auto select-none cursor-pointer group"
+      className="fixed left-2 sm:left-4 2xl:left-5 bottom-4 z-30 pointer-events-auto select-none cursor-pointer group origin-bottom-left scale-[0.75] xl:scale-[0.78] 2xl:scale-95"
       style={{ width: '260px', height: '320px' }}
     >
       {/* 1. AMBIENT GLOW (Only present when lit, absolute so geometry never shifts) */}

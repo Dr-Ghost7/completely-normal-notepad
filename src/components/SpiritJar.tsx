@@ -214,7 +214,7 @@ export const SpiritJar: React.FC<SpiritJarProps> = ({ onJarBoundsChange }) => {
     <aside
       ref={jarRef}
       aria-label="Spirit Punishment Jar"
-      className="fixed right-4 sm:right-8 bottom-6 z-40 w-44 sm:w-52 pointer-events-auto select-none transition-all duration-300 group"
+      className="fixed right-4 sm:right-6 2xl:right-8 bottom-6 z-40 w-44 2xl:w-52 pointer-events-auto select-none transition-all duration-300 group"
     >
       <div className="relative">
         {/* Antique Wood Cork Stopper */}

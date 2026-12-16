@@ -81,7 +81,7 @@ export const DishShelf: React.FC = () => {
     <aside
       ref={containerRef}
       aria-label="Wall Shelf with Dishes"
-      className="fixed right-4 sm:right-6 lg:right-10 top-20 z-20 pointer-events-auto select-none hidden lg:block opacity-75 hover:opacity-100 transition-opacity duration-500"
+      className="fixed right-2 lg:right-4 xl:right-6 2xl:right-10 top-20 z-20 pointer-events-auto select-none hidden lg:block origin-top-right lg:scale-[0.74] xl:scale-[0.86] 2xl:scale-100 opacity-75 hover:opacity-100 transition-opacity duration-500"
       style={{ width: '300px', height: '220px' }}
     >
       {/* Restore button */}
