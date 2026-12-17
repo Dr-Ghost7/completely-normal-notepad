@@ -11,11 +11,13 @@ export const HangingBroom: React.FC = () => {
   const volume = useGhostStore((state) => state.settings.volume);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const retrieveCooldownUntilRef = useRef<number>(0);
   const [isKnocked, setIsKnocked] = useState(false);
 
   // Monitor ghost collision to knock broom downwards out of view
   useEffect(() => {
     if (isKnocked || !containerRef.current) return;
+    if (Date.now() < retrieveCooldownUntilRef.current) return;
 
     const rect = containerRef.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
@@ -39,6 +41,7 @@ export const HangingBroom: React.FC = () => {
 
   const handleHangUp = (e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
+    retrieveCooldownUntilRef.current = Date.now() + 1500;
     setIsKnocked(false);
     if (soundEnabled) ghostAudio.playGlassClink(volume);
   };
@@ -47,14 +50,14 @@ export const HangingBroom: React.FC = () => {
     <aside
       ref={containerRef}
       aria-label="Witch's Besom Broom Hanging from Hook"
-      className="fixed left-[calc(50%-24.5rem)] 2xl:left-[calc(50%-28rem)] top-[17.5rem] 2xl:top-[19rem] z-[5] pointer-events-auto select-none hidden xl:flex flex-col items-center origin-top scale-[0.68] 2xl:scale-[0.85] opacity-70 hover:opacity-90 transition-opacity duration-500"
+      className="fixed left-[calc(50%-24.5rem)] 2xl:left-[calc(50%-28rem)] top-[17.5rem] 2xl:top-[19rem] z-[5] pointer-events-none select-none hidden xl:flex flex-col items-center origin-top scale-[0.68] 2xl:scale-[0.85] opacity-70 hover:opacity-90 transition-opacity duration-500"
       style={{ width: '80px', height: '560px' }}
     >
       {/* Wall Hook (Subtle matte cast iron) */}
       <div
-        onClick={isKnocked ? () => handleHangUp() : undefined}
+        onClick={isKnocked ? (e) => handleHangUp(e) : undefined}
         title={isKnocked ? 'Click to retrieve broom' : 'Iron Wall Hook'}
-        className={`relative w-5 h-7 flex flex-col items-center z-20 ${
+        className={`relative w-5 h-7 flex flex-col items-center z-20 pointer-events-auto ${
           isKnocked ? 'cursor-pointer hover:scale-110' : ''
         }`}
       >
@@ -70,8 +73,8 @@ export const HangingBroom: React.FC = () => {
       {isKnocked && (
         <button
           type="button"
-          onClick={() => handleHangUp()}
-          className="mt-2 px-2 py-0.5 rounded bg-stone-900/90 hover:bg-stone-800 text-stone-300 hover:text-white border border-stone-700 text-[10px] font-sans shadow-md flex items-center gap-1 transition-colors cursor-pointer animate-in fade-in duration-300"
+          onClick={(e) => handleHangUp(e)}
+          className="mt-2 px-2 py-0.5 rounded bg-stone-900/90 hover:bg-stone-800 text-stone-300 hover:text-white border border-stone-700 text-[10px] font-sans shadow-md flex items-center gap-1 transition-colors cursor-pointer animate-in fade-in duration-300 pointer-events-auto z-20"
           title="Hang broom back on wall hook"
         >
           <RotateCcw className="w-2.5 h-2.5 text-stone-400" />

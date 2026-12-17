@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useSyncExternalStore } from 'react';
+import React, { useState } from 'react';
 import { useGhostStore } from '../store/ghostStore';
 import { useGhostStats } from '../hooks/useGhostStats';
 import {
@@ -10,11 +10,13 @@ import {
 } from '../lib/exhumedExport';
 import { X, Download, Copy, Check } from 'lucide-react';
 
-const emptySubscribe = () => () => {};
-const getNow = () => Date.now();
-
 export const ExportModal: React.FC = () => {
   const showExport = useGhostStore((state) => state.settings.showExport);
+  if (!showExport) return null;
+  return <ExportModalContent />;
+};
+
+const ExportModalContent: React.FC = () => {
   const toggleModal = useGhostStore((state) => state.toggleModal);
   const documentText = useGhostStore((state) => state.documentText);
   const ghosts = useGhostStore((state) => state.ghosts);
@@ -23,9 +25,7 @@ export const ExportModal: React.FC = () => {
 
   const [activeTab, setActiveTab] = useState<'markdown' | 'text'>('markdown');
   const [copied, setCopied] = useState(false);
-  const exportTime = useSyncExternalStore(emptySubscribe, getNow, () => 0);
-
-  if (!showExport) return null;
+  const [exportTime] = useState(() => Date.now());
 
   const exportData = {
     documentText,

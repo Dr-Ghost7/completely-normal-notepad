@@ -86,7 +86,7 @@ export default function Home() {
       <Header />
 
       {/* Main Notepad Editing Area */}
-      <main className="relative z-10 flex-1 flex flex-col justify-start py-2 sm:py-5">
+      <main className="relative z-10 flex-1 flex flex-col justify-start py-2 sm:py-5 pointer-events-none">
         <Editor
           dropTargetOffset={dropTargetOffset}
           setDropTargetOffset={setDropTargetOffset}

@@ -433,7 +433,7 @@ export const Editor: React.FC<EditorProps> = ({
       : 'font-gothic text-base sm:text-lg leading-8';
 
   return (
-    <div className="relative w-full max-w-xl xl:max-w-2xl 2xl:max-w-3xl mx-auto my-3 xl:my-5 px-4">
+    <div className="relative w-full max-w-xl xl:max-w-2xl 2xl:max-w-3xl mx-auto my-3 xl:my-5 px-4 pointer-events-auto">
       {/* Possession Haunting Overlay Ribbon (Absolute: ZERO layout shift / nudge, No bounce) */}
       {possessingGhost && (
         <div
